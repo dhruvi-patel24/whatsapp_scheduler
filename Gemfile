@@ -70,3 +70,4 @@ end
 gem 'roo'
 gem 'twilio-ruby'
 gem 'whenever', require: false
+gem 'dotenv-rails'

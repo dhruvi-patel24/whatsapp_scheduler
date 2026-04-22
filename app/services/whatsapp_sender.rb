@@ -3,16 +3,15 @@ require 'twilio-ruby'
 
 class WhatsappSender
   def self.send_message(client)
-    account_sid = 'ACefef8569080b7bac3a6902df6518d440'
-    auth_token  = 'e4955ad2724606561dae16fb2c330844'
+    account_sid = ENV['TWILIO_ACCOUNT_SID']
+    auth_token  = ENV['TWILIO_AUTH_TOKEN']
 
     @client = Twilio::REST::Client.new(account_sid, auth_token)
 
     message = @client.messages.create(
       from: 'whatsapp:+14155238886',
-      content_sid: 'HXb5b62575e6e4ff6129ad7c8efe1f983e',
-      content_variables: '{"1":"12/1","2":"3pm"}',
-      to: 'whatsapp:+917043347835'
+      to: 'whatsapp:+917043347835',
+      body: "Hey, #{client.name}! You call has been scheduled today(#{Date.today})"
     )
   end
 end
